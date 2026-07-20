@@ -1,0 +1,700 @@
+/* ==================== 基础变量 ==================== */
+:root {
+    --primary-color: #5B9A8B;
+    --primary-dark: #3D7A6B;
+    --accent-color: #7B68EE;
+    --text-dark: #2C3E50;
+    --text-light: #6C757D;
+    --bg-white: #FFFFFF;
+    --bg-light: #F8FAF9;
+}
+
+/* ==================== 基础样式 ==================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size: 16px;
+    line-height: 1.8;
+    color: #000000;
+    background-color: var(--bg-white);
+    padding-top: 70px;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* ==================== 导航栏 ==================== */
+.navbar {
+    background-color: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    padding: 0.8rem 0;
+    z-index: 1000;
+    
+}
+
+.navbar-brand {
+    font-weight: 700;
+    font-size: 1.4rem;
+    color: var(--primary-color) !important;
+}
+
+.navbar-brand i {
+    color: #E74C3C;
+}
+
+.navbar-nav .nav-link {
+    color: var(--text-dark) !important;
+    font-weight: 500;
+    font-size: 0.875rem;
+    padding: 0.5rem 1rem !important;
+    margin: 0 0.2rem;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.navbar-nav .nav-link:hover,
+.navbar-nav .nav-link.active {
+    color: var(--primary-color) !important;
+    background-color: rgba(91, 154, 139, 0.1);
+}
+
+/* ==================== 第一部分：Hero区域（index原始样式） ==================== */
+.section-hero {
+    position: relative;
+    width: 100%;
+}
+
+.hero-bg {
+    position: relative;
+    width: 100%;
+}
+
+.hero-image {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* 底部渐变效果：从底部向上，到五分之一处渐变消失 */
+.hero-gradient {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        to top,
+        rgba(0, 0, 0, 0.7) 0%,
+        rgba(0, 0, 0, 0.5) 10%,
+        rgba(0, 0, 0, 0.3) 15%,
+        rgba(0, 0, 0, 0.1) 18%,
+        transparent 20%
+    );
+    pointer-events: none;
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: flex-end;
+    padding-bottom: 5%;
+}
+
+.hero-content {
+    color: #FFFFFF;
+    text-align: left;
+    padding-left: 8%;
+    max-width: 800px;
+}
+
+.hero-title {
+    font-size: 3.5rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    letter-spacing: 0.02em;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+
+.hero-subtitle {
+    font-size: 2rem;
+    font-weight: 400;
+    opacity: 0.95;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+
+/* ==================== Page2 Hero区域（文字横向居中分布） ==================== */
+.section-hero.page2-hero .hero-image {
+    filter: brightness(0.7);
+}
+
+.section-hero.page2-hero .hero-overlay {
+    align-items: center;
+    justify-content: center;
+    padding-bottom: 0;
+}
+
+.section-hero.page2-hero .hero-content {
+    text-align: center;
+    max-width: 100%;
+    padding-left: 0;
+}
+
+.section-hero.page2-hero .hero-title,
+.section-hero.page2-hero .hero-subtitle {
+    text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+}
+
+/* ==================== Page3 Hero区域（文字横向居中分布） ==================== */
+.section-hero.page3-hero .hero-image {
+    filter: brightness(0.7);
+}
+
+.section-hero.page3-hero .hero-overlay {
+    align-items: center;
+    justify-content: flex-end;
+    padding-bottom: 0;
+}
+
+.section-hero.page3-hero .hero-content {
+    max-width: 50%;
+    padding-left: 0;
+    padding-right: 5%;
+    text-align: right;
+}
+
+.section-hero.page3-hero .hero-title,
+.section-hero.page3-hero .hero-subtitle {
+    text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+}
+
+/* ==================== Page4 Hero区域（文字横向居中分布） ==================== */
+.section-hero.page4-hero .hero-image {
+    filter: brightness(0.7);
+}
+
+.section-hero.page4-hero .hero-overlay {
+    align-items: flex-end;
+    padding-bottom: 10%;
+}
+
+.section-hero.page4-hero .hero-content {
+    max-width: 800px;
+    padding-left: 8%;
+    text-align: left;
+}
+
+.section-hero.page4-hero .hero-title,
+.section-hero.page4-hero .hero-subtitle {
+    text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+}
+
+/* ==================== Page5 Hero区域（文字横向居中分布） ==================== */
+.section-hero.page5-hero .hero-image {
+    filter: brightness(0.7);
+    aspect-ratio: 212 / 100;
+    object-fit: cover;
+}
+
+.section-hero.page5-hero .hero-overlay {
+    align-items: center;
+    justify-content: center;
+    padding-bottom: 0;
+}
+
+.section-hero.page5-hero .hero-content {
+    max-width: 100%;
+    padding-left: 0;
+    text-align: center;
+}
+
+.section-hero.page5-hero .hero-title,
+.section-hero.page5-hero .hero-subtitle {
+    text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+}
+
+/* ==================== Page6 Hero区域（文字横向居中分布） ==================== */
+.section-hero.page6-hero .hero-image {
+    filter: brightness(0.7);
+    aspect-ratio: 212 / 100;
+    object-fit: cover;
+}
+
+.section-hero.page6-hero .hero-overlay {
+    align-items: flex-end;
+    justify-content: flex-end;
+    padding-bottom: 10%;
+}
+
+.section-hero.page6-hero .hero-content {
+    max-width: 100%;
+    padding-left: 0;
+    padding-right: 5%;
+    text-align: right;
+}
+
+.section-hero.page6-hero .hero-title,
+.section-hero.page6-hero .hero-subtitle {
+    text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+}
+
+/* ==================== Page7 Hero区域（文字横向居中分布） ==================== */
+.section-hero.page7-hero .hero-image {
+    filter: brightness(0.7);
+    aspect-ratio: 212 / 100;
+    object-fit: cover;
+}
+
+.section-hero.page7-hero .hero-overlay {
+    align-items: center;
+    justify-content: center;
+    padding-bottom: 0;
+}
+
+.section-hero.page7-hero .hero-content {
+    max-width: 100%;
+    padding-left: 0;
+    text-align: center;
+}
+
+.section-hero.page7-hero .hero-title,
+.section-hero.page7-hero .hero-subtitle {
+    text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+}
+
+/* ==================== 数字高亮样式 ==================== */
+.highlight-number {
+    color: #5B9A8B;
+    font-weight: 700;
+    font-size: 1.125rem;
+}
+
+/* ==================== 诗歌区域 ==================== */
+.section-poem {
+    background-color: var(--bg-white);
+    padding: 30px 0;
+}
+
+.poem-content {
+    max-width: 700px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.poem-content p {
+    font-family: 'Noto Serif SC', 'FangSong', 'STFangsong', serif;
+    font-size: 1.125rem;
+    color: #333333;
+    line-height: 2.2;
+    margin: 0;
+}
+
+/* ==================== 仿宋字体左对齐区域 ==================== */
+.section-fangsong {
+    background-color: var(--bg-white);
+    padding: 50px 0 30px;
+}
+
+.fangson-text {
+    font-family: 'Noto Serif SC', 'FangSong', 'STFangsong', serif;
+    font-size: 1.125rem;
+    color: #000000;
+    text-align: left;
+    margin: 0;
+    letter-spacing: 0.05em;
+}
+
+/* ==================== 两端对齐文字 ==================== */
+.text-justify {
+    text-align: justify;
+}
+
+/* ==================== 视频区域 ==================== */
+.section-video {
+    background-color: var(--bg-white);
+    padding: 30px 0 60px;
+}
+
+.content-video {
+    max-width: 900px;
+    width: 100%;
+    display: block;
+    margin: 0 auto;
+}
+
+/* ==================== 第二部分：文字区块 ==================== */
+.section-text {
+    background-color: var(--bg-white);
+    padding: 20px 0;
+}
+
+.text-block {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 5%;
+    text-align: left;
+}
+
+.text-block p {
+    font-size: 1rem;
+    line-height: 2;
+    color: #000000;
+    margin-bottom: 1.5rem;
+}
+
+.text-block p:last-child {
+    margin-bottom: 0;
+}
+
+.text-block .highlight {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+/* ==================== 图片区域 ==================== */
+.section-image {
+    background-color: var(--bg-white);
+    padding: 30px 0;
+}
+
+.content-image {
+    max-width: 810px;
+    width: 100%;
+    display: block;
+    margin: 0 auto;
+    border-radius: 8px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+}
+
+/* 文字区块无顶部间距 */
+.section-text.no-top-padding {
+    padding-top: 0;
+}
+
+/* ==================== 仿宋居中文字区域 ==================== */
+.section-intro {
+    background-color: var(--bg-white);
+    padding: 60px 0 40px;
+}
+
+.intro-text {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.intro-main {
+    font-family: 'Noto Serif SC', 'FangSong', 'STFangsong', serif;
+    font-size: 1.25rem;
+    color: #000000;
+    margin: 0;
+    letter-spacing: 0.05em;
+}
+
+.divider {
+    width: 120px;
+    height: 1px;
+    background-color: #CCCCCC;
+    margin: 0 auto;
+}
+
+/* ==================== 浅绿色高亮文字区块 ==================== */
+.section-highlight {
+    background-color: var(--bg-white);
+    padding: 20px 0;
+}
+
+.highlight-text {
+    max-width: 900px;
+    padding: 0 5%;
+    text-align: left;
+    font-family: 'Noto Serif SC', 'FangSong', 'STFangsong', serif;
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: #5B9A8B;
+    line-height: 1.8;
+    margin: 0 auto;
+}
+
+/* ==================== 跳转按钮区域 ==================== */
+.section-cta {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+}
+
+.cta-image-link {
+    display: block;
+    position: relative;
+    width: 100%;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.cta-image {
+    width: 100%;
+    aspect-ratio: 3 / 1;
+    object-fit: cover;
+    display: block;
+    filter: brightness(0.7);
+    transition: filter 0.3s ease;
+}
+
+.cta-image-link:hover .cta-image {
+    filter: brightness(0.6);
+}
+
+.cta-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.3);
+}
+
+.cta-content {
+    text-align: center;
+    color: #FFFFFF;
+}
+
+.cta-title {
+    display: block;
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+}
+
+.cta-desc {
+    display: block;
+    font-size: 1.125rem;
+    font-weight: 400;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+}
+
+/* ==================== 小组成员和指导老师 ==================== */
+.section-team {
+    background-color: var(--bg-white);
+    padding: 30px 0;
+}
+
+.team-content {
+    font-family: 'Noto Serif SC', 'FangSong', 'STFangsong', serif;
+    font-size: 1.125rem;
+    color: #333333;
+    text-align: center;
+    line-height: 2.5;
+}
+
+.team-content .team-label {
+    font-weight: 700;
+    font-size: 1.25rem;
+}
+
+/* ==================== 页脚 ==================== */
+.footer {
+    background: var(--text-dark);
+    color: #FFFFFF;
+    padding: 3rem 0;
+}
+
+.footer h5 {
+    font-size: 1.125rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    color: #FFFFFF;
+}
+
+.footer h5 i {
+    color: #E74C3C;
+    margin-right: 0.5rem;
+}
+
+.footer p {
+    font-size: 0.875rem;
+    opacity: 0.8;
+    margin: 0;
+}
+
+.footer small {
+    font-size: 0.75rem;
+    opacity: 0.6;
+}
+
+/* ==================== 柱状图图表区域 ==================== */
+.section-chart {
+    background-color: var(--bg-white);
+    padding: 30px 0;
+}
+
+.chart-title {
+    text-align: center;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 30px;
+}
+
+.bar-chart {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 0 5%;
+}
+
+.bar-item {
+    margin-bottom: 25px;
+}
+
+.bar-label {
+    font-size: 0.9375rem;
+    color: #333333;
+    margin-bottom: 8px;
+    line-height: 1.4;
+    text-align: left;
+}
+
+.bar-track {
+    width: 100%;
+    height: 28px;
+    background-color: #E8E8E8;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #5B9A8B 0%, #7BBAA3 100%);
+    border-radius: 4px;
+    transition: width 1s ease;
+}
+
+.bar-value {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--primary-color);
+    margin-top: 6px;
+    text-align: left;
+}
+
+/* ==================== 参考文献区域 ==================== */
+.section-references {
+    background-color: var(--bg-white);
+    padding: 40px 0;
+}
+
+.ref-title {
+    text-align: center;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 20px;
+}
+
+.ref-content {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 5%;
+}
+
+.ref-content p {
+    font-size: 0.875rem;
+    line-height: 1.8;
+    color: #666666;
+    margin-bottom: 0.8rem;
+    text-align: left;
+}
+
+/* ==================== 响应式 ==================== */
+@media (max-width: 991.98px) {
+    .hero-title {
+        font-size: 2.5rem;
+    }
+
+    .hero-subtitle {
+        font-size: 1.25rem;
+    }
+
+    .hero-content {
+        padding-left: 5%;
+    }
+
+    .cta-title {
+        font-size: 2rem;
+    }
+
+    .cta-desc {
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .hero-title {
+        font-size: 1.75rem;
+    }
+
+    .hero-subtitle {
+        font-size: 1rem;
+    }
+
+    .hero-content {
+        padding-left: 4%;
+        padding-right: 4%;
+        padding-bottom: 15%;
+    }
+
+    .hero-overlay {
+        padding-bottom: 15%;
+    }
+
+    .section-text {
+        padding: 50px 0;
+    }
+
+    .text-block {
+        padding: 0 4%;
+    }
+
+    .text-block p {
+        font-size: 0.9375rem;
+        line-height: 1.9;
+    }
+
+    .text-block .highlight {
+        font-size: 1.125rem;
+    }
+
+    .section-image {
+        padding: 0 0 40px;
+    }
+
+    .cta-title {
+        font-size: 1.5rem;
+    }
+
+    .cta-desc {
+        font-size: 0.875rem;
+    }
+
+    .section-cta {
+        padding: 0;
+    }
+}
